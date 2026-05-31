@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <ItemGroup>
+    <ProjectReference Include="..\SmartCampus.Domain\SmartCampus.Domain.csproj" />
+    <ProjectReference Include="..\SmartCampus.Infrastructure\SmartCampus.Infrastructure.csproj" />
+    <ProjectReference Include="..\SmartCampus.Application\SmartCampus.Application.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+</Project>

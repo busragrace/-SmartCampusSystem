@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Akıllı Kampüs Duyuru ve Bildirim Yönetim Sistemi</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo-section">
+            <div class="logo-icon">AC</div>
+            <div>
+                <h1>Akıllı Kampüs Sistemi</h1>
+                <div style="font-size: 0.75rem; color: var(--text-secondary);">BİL 3204 - Yazılım Mimari ve Tasarımı Projesi</div>
+            </div>
+        </div>
+        
+        <div class="tabs-nav">
+            <button class="tab-btn active" data-tab="dashboard-tab">Kontrol Paneli</button>
+            <button class="tab-btn" data-tab="arch-tab">Mimari & Tasarım Desenleri</button>
+        </div>
+
+        <div class="status-badge">
+            <div class="pulse"></div>
+            <span>Canlı Sunucu Aktif</span>
+        </div>
+    </header>
+
+    <div class="container">
+        
+        <!-- KONTROL PANELİ SEKME İÇERİĞİ -->
+        <div id="dashboard-tab" class="tab-content active">
+            <div class="dashboard-grid" style="width: 100%;">
+                
+                <!-- SOL SÜTUN -->
+                <div class="left-column">
+                    <!-- Kullanıcı Kayıt Formu -->
+                    <div class="card">
+                        <h2>Kullanıcı Ekle (Observer Ekleme)</h2>
+                        <form id="userForm">
+                            <div class="form-group">
+                                <label for="userName">Adı Soyadı</label>
+                                <input type="text" id="userName" class="form-control" placeholder="Örn: Ali Veli" required autocomplete="off">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="userRole">Kullanıcı Tipi (Rolü)</label>
+                                <select id="userRole" required>
+                                    <option value="Student">Öğrenci</option>
+                                    <option value="Teacher">Öğretmen</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="userEmail">E-posta Adresi</label>
+                                <input type="email" id="userEmail" class="form-control" placeholder="Örn: aliveli@ogr.kampus.edu.tr" required autocomplete="off">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="userPhone">Telefon Numarası</label>
+                                <input type="tel" id="userPhone" class="form-control" placeholder="Örn: +905553332211" required autocomplete="off">
+                            </div>
+
+                            <div class="form-group">
+                                <label>Bildirim Tercihleri (Kanalları)</label>
+                                <div class="checkbox-group">
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" id="chanEmail" checked> E-posta
+                                    </label>
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" id="chanSMS"> SMS
+                                    </label>
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" id="chanPush"> Mobil Push
+                                    </label>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary" style="width: 100%;">Aboneliği Kaydet (Subscribe)</button>
+                        </form>
+                    </div>
+
+                    <!-- Kayıtlı Observers Listesi -->
+                    <div class="card">
+                        <h2>Sistemdeki Aboneler (Observers)</h2>
+                        <div class="user-list" id="userList">
+                            <!-- JS ile doldurulacak -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SAĞ SÜTUN -->
+                <div class="right-column">
+                    <!-- Duyuru Yayınlama Formu -->
+                    <div class="card">
+                        <h2>Yeni Duyuru Yayınla (Subject Notify)</h2>
+                        <form id="announceForm">
+                            <div class="form-group">
+                                <label for="announceType">Duyuru Türü</label>
+                                <select id="announceType" required>
+                                    <option value="Exam">Sınav Duyurusu</option>
+                                    <option value="FoodMenu">Yemekhane Menüsü</option>
+                                    <option value="Event">Seminer / Etkinlik</option>
+                                    <option value="Library">Kütüphane Güncellemesi</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="announceTitle">Duyuru Başlığı</label>
+                                <input type="text" id="announceTitle" class="form-control" placeholder="Örn: BİL 3204 Final Sınavı Hk." required autocomplete="off">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="announceContent">Duyuru İçeriği</label>
+                                <textarea id="announceContent" rows="3" placeholder="Abonelere gönderilecek detaylı mesaj..." required></textarea>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary" style="width: 100%;">Duyuruyu Yayınla (Publish & Notify)</button>
+                        </form>
+                    </div>
+
+                    <!-- Canlı Konsol Terminali (Singleton Logger Çıktısı) -->
+                    <div class="terminal-card">
+                        <div class="terminal-header">
+                            <div class="terminal-title">
+                                <span style="display:inline-block; width:10px; height:10px; background-color:var(--accent); border-radius:50%; box-shadow:0 0 6px var(--accent);"></span>
+                                SİSTEM LOGU VE BİLDİRİM KONSOLU
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 1rem;">
+                                <button id="clearLogsBtn" class="btn btn-secondary" style="font-size: 0.75rem; padding: 0.25rem 0.5rem;">Temizle</button>
+                                <div class="terminal-dots">
+                                    <div class="dot dot-red"></div>
+                                    <div class="dot dot-yellow"></div>
+                                    <div class="dot dot-green"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="terminal-body" id="logConsole">
+                            <!-- Canlı loglar buraya akacak -->
+                        </div>
+                    </div>
+
+                    <!-- Yayınlanan Duyurular Listesi -->
+                    <div class="card">
+                        <h2>Yayınlanan Duyurular (Son Duyurular)</h2>
+                        <div class="announcement-feed" id="announceFeed">
+                            <!-- JS ile doldurulacak -->
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- MİMARİ VE TASARIM DESENLERİ SEKME İÇERİĞİ -->
+        <div id="arch-tab" class="tab-content">
+            <div class="architecture-container">
+                
+                <div class="arch-header">
+                    <h2>Proje Yazılım Mimarisi</h2>
+                    <p>Bu uygulama, Temel Tasarım Desenleri (GoF Design Patterns) ve Katmanlı Mimari (Layered Architecture) standartları gözetilerek C# (.NET 9) ile geliştirilmiştir.</p>
+                </div>
+
+                <!-- KATMANLI MİMARİ GÖRSELİ -->
+                <div class="card layered-vis-card">
+                    <h2>Katmanlı Mimari Yapısı (Layered Architecture)</h2>
+                    <p style="color: var(--text-secondary); font-size: 0.95rem; margin-bottom: 1.5rem;">
+                        Uygulama, bağımlılıkların yalnızca üst katmandan alt katmana doğru aktığı, gevşek bağlı (loose coupling) 4 ayrı .NET projesinden (Assembly) oluşmaktadır:
+                    </p>
+                    
+                    <div class="layers-vis-container">
+                        
+                        <div class="layer-box">
+                            <div class="pattern-icon" style="background: rgba(16, 185, 129, 0.1); color: var(--success);">UI</div>
+                            <div class="layer-box-title">Sunum Katmanı (Presentation)</div>
+                            <div class="layer-box-desc">ASP.NET Core Web API ve bu görsel arayüzü barındırır. API üzerinden gelen istekleri alır, Application katmanına iletir.</div>
+                            <div class="layer-box-tags">
+                                <span class="layer-tag">SmartCampus.Web</span>
+                                <span class="layer-tag">Program.cs</span>
+                                <span class="layer-tag">HTML/CSS/JS</span>
+                            </div>
+                        </div>
+
+                        <div class="layer-box">
+                            <div class="pattern-icon" style="background: rgba(59, 130, 246, 0.1); color: var(--student-color);">App</div>
+                            <div class="layer-box-title">Uygulama Katmanı (Application)</div>
+                            <div class="layer-box-desc">İş akışlarını koordine eder. Sunum katmanı ile Domain ve Altyapı katmanları arasında köprü görevi görür.</div>
+                            <div class="layer-box-tags">
+                                <span class="layer-tag">SmartCampus.Application</span>
+                                <span class="layer-tag">CampusManager.cs</span>
+                            </div>
+                        </div>
+
+                        <div class="layer-box">
+                            <div class="pattern-icon" style="background: rgba(245, 158, 11, 0.1); color: var(--warning);">Infra</div>
+                            <div class="layer-box-title">Altyapı Katmanı (Infrastructure)</div>
+                            <div class="layer-box-desc">Veri saklama (In-Memory Database) ve dış servis simülasyonları gibi altyapı işlerinden sorumludur.</div>
+                            <div class="layer-box-tags">
+                                <span class="layer-tag">SmartCampus.Infrastructure</span>
+                                <span class="layer-tag">InMemoryDatabase.cs</span>
+                            </div>
+                        </div>
+
+                        <div class="layer-box" style="border-color: rgba(99, 102, 241, 0.4); background: rgba(99, 102, 241, 0.03);">
+                            <div class="pattern-icon">Core</div>
+                            <div class="layer-box-title">Domain Katmanı (Domain)</div>
+                            <div class="layer-box-desc">Sistemdeki temel iş modelleri, arayüzler ve tasarım desenlerinin çekirdeğini barındırır. Hiçbir dış katmana bağımlılığı yoktur.</div>
+                            <div class="layer-box-tags">
+                                <span class="layer-tag">SmartCampus.Domain</span>
+                                <span class="layer-tag">User.cs</span>
+                                <span class="layer-tag">IObserver.cs</span>
+                                <span class="layer-tag">Factories</span>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- TASARIM DESENLERİ DETAYLARI -->
+                <div class="patterns-grid">
+                    
+                    <!-- Observer -->
+                    <div class="pattern-card">
+                        <div class="pattern-title">
+                            <div class="pattern-icon">O</div>
+                            Observer Pattern
+                        </div>
+                        <div class="pattern-desc">
+                            Yeni bir duyuru yayınlandığında abone olan kullanıcıların otomatik olarak bilgilendirilmesini sağlar. <br><br>
+                            <strong>Kullanılan Sınıflar:</strong><br>
+                            - <code>ISubject</code> & <code>IObserver</code> (Arayüzler)<br>
+                            - <code>AnnouncementPublisher</code> (Subject)<br>
+                            - <code>User</code> (Soyut Observer)<br>
+                            - <code>Student</code> & <code>Teacher</code> (Concrete Observers)<br><br>
+                            Duyuru yayınlandığında, her kullanıcı tipi kendi <code>Update</code> metodunu çalıştırarak bildirim tercihlerini (E-posta, SMS, Push) yönetir.
+                        </div>
+                        <div class="pattern-code-box">
+                            // Kod Akışı:<br>
+                            publisher.Subscribe(student);<br>
+                            publisher.NotifyObservers(announcement);<br>
+                            // -> user.Update(announcement)
+                        </div>
+                    </div>
+
+                    <!-- Factory -->
+                    <div class="pattern-card">
+                        <div class="pattern-title">
+                            <div class="pattern-icon">F</div>
+                            Factory Pattern
+                        </div>
+                        <div class="pattern-desc">
+                            Farklı türdeki duyuru ve bildirim nesnelerinin oluşturulma süreçlerini tek bir merkezden yöneterek esneklik sağlar.<br><br>
+                            <strong>Kullanılan Sınıflar:</strong><br>
+                            - <code>AnnouncementFactory</code>: Gelen istek türüne göre <code>ExamAnnouncement</code>, <code>FoodMenuAnnouncement</code>, <code>EventAnnouncement</code> veya <code>LibraryAnnouncement</code> türetir.<br>
+                            - <code>NotificationFactory</code>: Tercih edilen kanala göre <code>EmailNotification</code>, <code>SMSNotification</code> veya <code>PushNotification</code> türetir.
+                        </div>
+                        <div class="pattern-code-box">
+                            // Kod Akışı:<br>
+                            var ann = AnnouncementFactory<br>
+                            .CreateAnnouncement(type, t, c);<br><br>
+                            var notif = NotificationFactory<br>
+                            .CreateNotification(chan, ...);
+                        </div>
+                    </div>
+
+                    <!-- Singleton -->
+                    <div class="pattern-card">
+                        <div class="pattern-title">
+                            <div class="pattern-icon">S</div>
+                            Singleton Pattern
+                        </div>
+                        <div class="pattern-desc">
+                            Uygulama genelinde sadece tek bir örneği olması gereken ve paylaşılan global kaynakları yöneten sınıflar için uygulanmıştır.<br><br>
+                            <strong>Kullanılan Sınıflar:</strong><br>
+                            - <code>SystemLogger</code>: Tüm kullanıcı ekleme, duyuru oluşturma ve bildirim gönderim loglarını merkezi bir listede toplayan ve Console'a yazan tekil nesne.<br>
+                            - <code>NotificationCenter</code>: Duyuru bildirimlerinin dağıtılmasını ve ilgili kanallara yönlendirilmesini sağlayan tekil servis merkezi.
+                        </div>
+                        <div class="pattern-code-box">
+                            // Kod Akışı:<br>
+                            SystemLogger.Instance.Log("Mesaj");<br><br>
+                            NotificationCenter.Instance<br>
+                            .RouteNotification(user, ann);
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

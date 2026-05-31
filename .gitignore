@@ -1,0 +1,16 @@
+# Build folders
+[Db]in/
+[Oo]bj/
+
+# IDE files
+.vs/
+.idea/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# System & logs
+*.log
+.DS_Store
+Thumbs.db
